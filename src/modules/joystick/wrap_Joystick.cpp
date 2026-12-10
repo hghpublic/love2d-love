@@ -156,8 +156,8 @@ int w_Joystick_isDown(lua_State *L)
 	bool istable = lua_istable(L, 2);
 	int num = istable ? (int) luax_objlen(L, 2) : (lua_gettop(L) - 1);
 
-	if (num == 0)
-		luaL_checkinteger(L, 2);
+	if (!istable && num == 0)
+		luaL_argerror(L, 2, "number or table expected");
 
 	std::vector<int> buttons;
 	buttons.reserve(num);
@@ -234,8 +234,8 @@ int w_Joystick_isGamepadDown(lua_State *L)
 	bool istable = lua_istable(L, 2);
 	int num = istable ? (int) luax_objlen(L, 2) : (lua_gettop(L) - 1);
 
-	if (num == 0)
-		luaL_checkstring(L, 2);
+	if (!istable && num == 0)
+		luaL_argerror(L, 2, "string or table expected");
 
 	std::vector<Joystick::GamepadButton> buttons;
 	buttons.reserve(num);

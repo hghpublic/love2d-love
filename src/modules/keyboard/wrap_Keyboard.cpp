@@ -50,6 +50,9 @@ int w_isDown(lua_State *L)
 	bool istable = lua_istable(L, 1);
 	int num = istable ? (int) luax_objlen(L, 1) : lua_gettop(L);
 
+	if (!istable && num == 0)
+		luaL_argerror(L, 1, "string or table expected");
+
 	std::vector<Keyboard::Key> keylist;
 	keylist.reserve(num);
 
@@ -89,6 +92,9 @@ int w_isScancodeDown(lua_State *L)
 
 	bool istable = lua_istable(L, 1);
 	int num = istable ? (int) luax_objlen(L, 1) : lua_gettop(L);
+
+	if (!istable && num == 0)
+		luaL_argerror(L, 1, "string or table expected");
 
 	std::vector<Keyboard::Scancode> scancodelist;
 	scancodelist.reserve(num);
