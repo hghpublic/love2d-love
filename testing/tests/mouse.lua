@@ -78,7 +78,7 @@ end
 
 -- love.mouse.isDown
 love.test.mouse.isDown = function(test)
-  test:assertNotNil(love.mouse.isDown())
+  test:assertNotNil(love.mouse.isDown(1))
 end
 
 
